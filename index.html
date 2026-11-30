@@ -85,21 +85,24 @@
                 </div>
 
                 <!-- FILTROS MULTIMEDIA HORIZONTALES -->
-                <div class="bg-navy-950/90 border-t border-navy-800 px-3 py-1.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar text-[11px] font-semibold">
-                    <button data-type="all" onclick="mobileApp.setFilter('all', this)" class="filter-chip bg-skybrand-600 text-white px-2.5 py-1 rounded-lg whitespace-nowrap flex items-center gap-1">
+                <div class="bg-navy-950/90 border-t border-navy-800 px-2.5 py-1.5 flex items-center gap-1 overflow-x-auto no-scrollbar text-[11px] font-semibold">
+                    <button data-type="all" onclick="mobileApp.setFilter('all', this)" class="filter-chip bg-skybrand-600 text-white px-2 py-1 rounded-lg whitespace-nowrap flex items-center gap-1">
                         <i class="fa-solid fa-border-all text-[10px]"></i> Todos
                     </button>
-                    <button data-type="video" onclick="mobileApp.setFilter('video', this)" class="filter-chip text-skybrand-200 hover:bg-navy-800 px-2.5 py-1 rounded-lg whitespace-nowrap flex items-center gap-1">
+                    <button data-type="video" onclick="mobileApp.setFilter('video', this)" class="filter-chip text-skybrand-200 hover:bg-navy-800 px-2 py-1 rounded-lg whitespace-nowrap flex items-center gap-1">
                         <i class="fa-solid fa-video text-rose-400 text-[10px]"></i> Videos
                     </button>
-                    <button data-type="pdf" onclick="mobileApp.setFilter('pdf', this)" class="filter-chip text-skybrand-200 hover:bg-navy-800 px-2.5 py-1 rounded-lg whitespace-nowrap flex items-center gap-1">
+                    <button data-type="pdf" onclick="mobileApp.setFilter('pdf', this)" class="filter-chip text-skybrand-200 hover:bg-navy-800 px-2 py-1 rounded-lg whitespace-nowrap flex items-center gap-1">
                         <i class="fa-solid fa-file-pdf text-red-400 text-[10px]"></i> PDFs
                     </button>
-                    <button data-type="photo" onclick="mobileApp.setFilter('photo', this)" class="filter-chip text-skybrand-200 hover:bg-navy-800 px-2.5 py-1 rounded-lg whitespace-nowrap flex items-center gap-1">
+                    <button data-type="photo" onclick="mobileApp.setFilter('photo', this)" class="filter-chip text-skybrand-200 hover:bg-navy-800 px-2 py-1 rounded-lg whitespace-nowrap flex items-center gap-1">
                         <i class="fa-solid fa-image text-mint-400 text-[10px]"></i> Fotos
                     </button>
-                    <button data-type="audio" onclick="mobileApp.setFilter('audio', this)" class="filter-chip text-skybrand-200 hover:bg-navy-800 px-2.5 py-1 rounded-lg whitespace-nowrap flex items-center gap-1">
+                    <button data-type="audio" onclick="mobileApp.setFilter('audio', this)" class="filter-chip text-skybrand-200 hover:bg-navy-800 px-2 py-1 rounded-lg whitespace-nowrap flex items-center gap-1">
                         <i class="fa-solid fa-file-audio text-amber-400 text-[10px]"></i> Audios
+                    </button>
+                    <button data-type="otros" onclick="mobileApp.setFilter('otros', this)" class="filter-chip text-skybrand-200 hover:bg-navy-800 px-2 py-1 rounded-lg whitespace-nowrap flex items-center gap-1">
+                        <i class="fa-solid fa-box-archive text-skybrand-400 text-[10px]"></i> Otros
                     </button>
                 </div>
 
@@ -126,6 +129,16 @@
                     </div>
                 </div>
             </header>
+
+            <!-- TAGS POR CATEGORÍA (NO FIJOS: SE DESPLAZAN CON EL CONTENIDO) -->
+            <div class="bg-white border-b border-skybrand-200 px-3.5 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar text-[11px] font-semibold">
+                <button data-tag="educativo" onclick="mobileApp.setTag('educativo', this)" class="tag-chip border border-skybrand-200 bg-white text-navy-900 px-2.5 py-1 rounded-full whitespace-nowrap flex-shrink-0 transition">#Educativo</button>
+                <button data-tag="gaming" onclick="mobileApp.setTag('gaming', this)" class="tag-chip border border-skybrand-200 bg-white text-navy-900 px-2.5 py-1 rounded-full whitespace-nowrap flex-shrink-0 transition">#Gaming</button>
+                <button data-tag="musica" onclick="mobileApp.setTag('musica', this)" class="tag-chip border border-skybrand-200 bg-white text-navy-900 px-2.5 py-1 rounded-full whitespace-nowrap flex-shrink-0 transition">#Música</button>
+                <button data-tag="humor" onclick="mobileApp.setTag('humor', this)" class="tag-chip border border-skybrand-200 bg-white text-navy-900 px-2.5 py-1 rounded-full whitespace-nowrap flex-shrink-0 transition">#Humor</button>
+                <button data-tag="tecnologia" onclick="mobileApp.setTag('tecnologia', this)" class="tag-chip border border-skybrand-200 bg-white text-navy-900 px-2.5 py-1 rounded-full whitespace-nowrap flex-shrink-0 transition">#Tecnología</button>
+                <button data-tag="peliculas" onclick="mobileApp.setTag('peliculas', this)" class="tag-chip border border-skybrand-200 bg-white text-navy-900 px-2.5 py-1 rounded-full whitespace-nowrap flex-shrink-0 transition">#Películas</button>
+            </div>
 
             <!-- BANNER BIZARRO / HUMOR -->
             <div class="bg-gradient-to-r from-skybrand-100 to-mint-50 border-b border-skybrand-200 px-3.5 py-2 flex items-center justify-between gap-2">
@@ -360,7 +373,8 @@
                 vel: '35 KB/s',
                 mejora: 'Plan estándar base',
                 maxDiario: 2,
-                ms: 2200,
+                ms: 40000,        // DEMO: tarda 40 s en llegar a 99 % y se congela
+                congela: true,
                 desc: 'Velocidad súper lenta de 35 KB/s y máximo 2 descargas offline por día. Descargas a paso de tortuga.'
             },
             {
@@ -370,7 +384,7 @@
                 vel: '55 KB/s',
                 mejora: '+20 KB/s (mejora mínima)',
                 maxDiario: 5,
-                ms: 1750,
+                ms: 30000,        // DEMO: completa en ~30 s
                 desc: 'Apenas 20 KB/s más rápido que el gratis (55 KB/s) y hasta 5 descargas offline por día.'
             },
             {
@@ -380,14 +394,24 @@
                 vel: '85 KB/s',
                 mejora: '+30 KB/s (mejora mínima)',
                 maxDiario: 10,
-                ms: 1350,
+                ms: 20000,        // DEMO: completa en ~20 s
                 desc: 'El plan más caro: alcanza los 85 KB/s y permite hasta 10 descargas offline por día.'
             }
         ];
 
+        const TAGS = {
+            educativo: 'Educativo',
+            gaming: 'Gaming',
+            musica: 'Música',
+            humor: 'Humor',
+            tecnologia: 'Tecnología',
+            peliculas: 'Películas'
+        };
+
         const ITEMS_MOBILE = [
             {
                 id: 201,
+                tags: ['educativo', 'tecnologia'],
                 titulo: 'Curso de Patrones de Diseño & Clean Architecture 2026',
                 tipo: 'video',
                 tamanio: '1.45 GB',
@@ -399,6 +423,7 @@
             },
             {
                 id: 202,
+                tags: ['educativo'],
                 titulo: 'Manual de Anatomía Humana y Neurofisiología II',
                 tipo: 'pdf',
                 tamanio: '240.5 MB',
@@ -410,6 +435,7 @@
             },
             {
                 id: 203,
+                tags: ['tecnologia'],
                 titulo: 'Renders 3D y Planos de Edificio Residencial Moderno',
                 tipo: 'photo',
                 tamanio: '48.2 MB',
@@ -420,6 +446,7 @@
             },
             {
                 id: 206,
+                tags: ['tecnologia', 'educativo'],
                 titulo: 'Podcast Exclusivo: Desarrollo Web en Latinoamérica',
                 tipo: 'audio',
                 tamanio: '112.0 MB',
@@ -428,6 +455,45 @@
                 desc: 'Audio descargado desde canal de Telegram.',
                 img: 'https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=600&q=80',
                 mediaUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3'
+            },
+            {
+                id: 207,
+                tags: ['gaming', 'tecnologia'],
+                titulo: 'Emulador Retro de Consolas Pro (APK v3.2)',
+                tipo: 'otros',
+                ext: 'APK',
+                archivo: 'retro-emu-pro_v3.2.apk',
+                tamanio: '86.4 MB',
+                fecha: 'Hoy, 09:15',
+                canal: '@GamingAPKs',
+                desc: 'Instalador Android para jugar clásicos de consola. Instalalo bajo tu propia responsabilidad.',
+                nota: 'Los APK no tienen vista previa. Descargalo (si es que termina) y confiá en que no sea un virus.'
+            },
+            {
+                id: 208,
+                tags: ['humor'],
+                titulo: 'Pack de Memes Clásicos 2026 (ZIP)',
+                tipo: 'otros',
+                ext: 'ZIP',
+                archivo: 'memes-clasicos-2026.zip',
+                tamanio: '312.0 MB',
+                fecha: 'Hace 2 días',
+                canal: '@MemesDelBarrio',
+                desc: 'Más de 800 imágenes y stickers comprimidos en un solo archivo.',
+                nota: 'No se puede ver el contenido de un ZIP sin descargarlo. Ni las risas vienen garantizadas.'
+            },
+            {
+                id: 209,
+                tags: ['musica', 'peliculas'],
+                titulo: 'Colección de Soundtracks de Películas (RAR)',
+                tipo: 'otros',
+                ext: 'RAR',
+                archivo: 'soundtracks-cine-coleccion.rar',
+                tamanio: '1.2 GB',
+                fecha: 'Hace 5 días',
+                canal: '@CineYMusicaFull',
+                desc: 'Bandas sonoras de películas en formato comprimido, divididas por década.',
+                nota: 'Archivo comprimido sin vista previa. Para escucharlo primero tenés que descargarlo y descomprimirlo.'
             }
         ];
 
@@ -446,6 +512,8 @@
                 this.dailyDownloadsUsed = 0;
                 this.quotaAlertMsg = '';
                 this.progressMap = {};
+                this.frozen = {};
+                this.tag = null;
                 this.updateHeaderAndQuota();
                 this.render();
             }
@@ -511,6 +579,31 @@
                 btn.classList.remove('text-skybrand-200');
                 btn.classList.add('bg-skybrand-600', 'text-white');
                 this.render();
+            }
+
+            setTag(tag, btn) {
+                this.tag = (this.tag === tag) ? null : tag;
+                this.screenState = 'ideal';
+                this.quotaAlertMsg = '';
+                this.paintTagChips();
+                this.render();
+            }
+
+            clearTag() {
+                this.tag = null;
+                this.paintTagChips();
+            }
+
+            paintTagChips() {
+                document.querySelectorAll('.tag-chip').forEach(b => {
+                    const on = b.dataset.tag === this.tag;
+                    b.classList.toggle('bg-navy-900', on);
+                    b.classList.toggle('text-mint-400', on);
+                    b.classList.toggle('border-navy-900', on);
+                    b.classList.toggle('bg-white', !on);
+                    b.classList.toggle('text-navy-900', !on);
+                    b.classList.toggle('border-skybrand-200', !on);
+                });
             }
 
             setSearchQuery(val) {
@@ -637,6 +730,10 @@
 
             applyPlan(plan) {
                 this.plan = plan;
+                Object.keys(this.frozen).forEach(fid => {
+                    delete this.progressMap[fid];
+                    delete this.frozen[fid];
+                });
                 this.quotaAlertMsg = '';
                 this.screenState = 'ideal';
                 document.getElementById('state-badge').textContent = 'IDEAL';
@@ -653,7 +750,7 @@
                 const item = ITEMS_MOBILE.find(i => i.id === itemId);
                 if (!item) return;
 
-                document.getElementById('viewer-type-badge').textContent = `${item.tipo} • ${item.tamanio}`;
+                document.getElementById('viewer-type-badge').textContent = `${item.ext || item.tipo} • ${item.tamanio}`;
                 document.getElementById('viewer-title').textContent = item.titulo;
 
                 let bodyHtml = '';
@@ -680,6 +777,22 @@
                     bodyHtml = `
                         <div class="rounded-2xl overflow-hidden bg-navy-950">
                             <img src="${item.img}" alt="${item.titulo}" class="w-full max-h-60 object-contain mx-auto">
+                        </div>
+                        <p class="text-[11px] text-slate-600 leading-relaxed">${item.desc}</p>
+                    `;
+                } else if (item.tipo === 'otros') {
+                    const icon = item.ext === 'APK' ? 'fa-brands fa-android' : 'fa-solid fa-file-zipper';
+                    bodyHtml = `
+                        <div class="rounded-2xl bg-skybrand-50 border border-skybrand-200 p-4 text-center space-y-2">
+                            <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-navy-900 to-mint-600 flex items-center justify-center text-white">
+                                <i class="${icon} text-2xl"></i>
+                            </div>
+                            <div class="text-xs font-extrabold text-navy-900 break-all">${item.archivo}</div>
+                            <div class="flex justify-center gap-1.5 text-[10px] font-bold">
+                                <span class="px-2 py-0.5 rounded-full bg-navy-900 text-mint-400">${item.ext}</span>
+                                <span class="px-2 py-0.5 rounded-full bg-skybrand-100 text-navy-900">${item.tamanio}</span>
+                            </div>
+                            <p class="text-[11px] text-slate-600 leading-relaxed">${item.nota}</p>
                         </div>
                         <p class="text-[11px] text-slate-600 leading-relaxed">${item.desc}</p>
                     `;
@@ -720,25 +833,91 @@
                     return;
                 }
 
+                // El intento cuenta contra el cupo diario apenas se INICIA
+                this.dailyDownloadsUsed += 1;
+                this.updateHeaderAndQuota();
+
                 this.quotaAlertMsg = '';
-                this.progressMap[id] = 5;
+                this.progressMap[id] = 3;
                 this.render();
 
-                const stepMs = Math.max(150, Math.round(this.plan.ms / 5));
+                const plan = this.plan;                 // se fija el plan al iniciar
+                const total = plan.ms;                  // duración objetivo (ms)
+                const cap = plan.congela ? 99 : 100;    // el plan gratuito nunca pasa de 99 %
+                const t0 = Date.now();
+                let pct = 3;
+                let stallUntil = 0;
+
                 const timer = setInterval(() => {
-                    this.progressMap[id] = (this.progressMap[id] || 0) + 20;
-                    if (this.progressMap[id] >= 100) {
-                        clearInterval(timer);
-                        delete this.progressMap[id];
-                        if (!this.offlineIds.includes(id)) {
-                            this.offlineIds.push(id);
-                            this.dailyDownloadsUsed += 1;
+                    const now = Date.now();
+                    const elapsed = now - t0;
+                    const target = Math.min(cap, (elapsed / total) * cap);
+
+                    if (now >= stallUntil) {
+                        const r = Math.random();
+                        if (r < 0.03) {
+                            stallUntil = now + 1000 + Math.random() * 2000;      // pausa de 1 a 3 s
+                        } else if (r < 0.05 && pct > 10) {
+                            pct -= 1 + Math.random() * 2;                         // retroceso de 1 a 3 puntos
+                        } else if (r < 0.09) {
+                            pct = Math.max(pct, target);                          // salto repentino
+                        } else {
+                            pct += Math.max(0, target - pct) * (0.1 + Math.random() * 0.4);
                         }
-                        this.updateBadges();
-                        this.updateHeaderAndQuota();
+                        pct = Math.max(0, Math.min(pct, target));
                     }
-                    this.render();
-                }, stepMs);
+
+                    if (elapsed >= total) {
+                        if (plan.congela && pct >= cap - 0.7) {
+                            // Plan gratuito: se congela en 99 % para siempre
+                            clearInterval(timer);
+                            this.progressMap[id] = 99;
+                            this.frozen[id] = true;
+                            this.render();
+                            return;
+                        }
+                        if (!plan.congela && pct >= 99.3) {
+                            clearInterval(timer);
+                            delete this.progressMap[id];
+                            if (!this.offlineIds.includes(id)) this.offlineIds.push(id);
+                            this.updateBadges();
+                            this.updateHeaderAndQuota();
+                            this.render();
+                            return;
+                        }
+                    }
+
+                    this.progressMap[id] = Math.min(pct, cap - 0.01);
+                    this.paintProgress(id);
+                }, 250);
+            }
+
+            progressHtml(id) {
+                const p = this.progressMap[id];
+                const frozen = !!this.frozen[id];
+                const label = frozen
+                    ? '<i class="fa-solid fa-spinner fa-spin text-[10px] mr-1"></i>Verificando… casi listo'
+                    : `Descargando a ${this.plan.vel}...`;
+                return `
+                    <div class="bg-skybrand-50 border border-skybrand-200 rounded-xl p-2.5 space-y-1.5">
+                        <div class="flex justify-between text-[11px] font-bold text-navy-900">
+                            <span>${label}</span>
+                            <span data-prog-pct="${id}">${Math.floor(p)}%</span>
+                        </div>
+                        <div class="w-full h-2 bg-skybrand-200 rounded-full overflow-hidden">
+                            <div data-prog-bar="${id}" class="h-full bg-mint-500" style="width:${p}%"></div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            paintProgress(id) {
+                const p = this.progressMap[id];
+                if (p === undefined) return;
+                const pctEl = document.querySelector(`[data-prog-pct="${id}"]`);
+                const barEl = document.querySelector(`[data-prog-bar="${id}"]`);
+                if (pctEl) pctEl.textContent = `${Math.floor(p)}%`;
+                if (barEl) barEl.style.width = `${p}%`;
             }
 
             removeOffline(id) {
@@ -758,6 +937,18 @@
                     `${this.plan.nombre} • ${this.plan.vel} • ${this.dailyDownloadsUsed}/${this.plan.maxDiario} hoy`;
                 document.getElementById('daily-quota-text').textContent =
                     `Cupo offline hoy: ${this.dailyDownloadsUsed} de ${this.plan.maxDiario} descargas usadas`;
+            }
+
+            thumbHtml(item) {
+                if (item.img) {
+                    return `<img src="${item.img}" alt="${item.titulo}" class="w-full h-full object-cover">`;
+                }
+                const icon = item.ext === 'APK' ? 'fa-brands fa-android' : 'fa-solid fa-file-zipper';
+                return `
+                    <div class="w-full h-full bg-gradient-to-br from-navy-900 via-navy-800 to-mint-600 flex items-center justify-center">
+                        <i class="${icon} text-5xl text-white/80"></i>
+                    </div>
+                `;
             }
 
             render() {
@@ -800,6 +991,10 @@
                     list = list.filter(i => i.tipo === this.filter);
                 }
 
+                if (this.tag) {
+                    list = list.filter(i => (i.tags || []).includes(this.tag));
+                }
+
                 if (this.searchQuery) {
                     list = list.filter(i =>
                         i.titulo.toLowerCase().includes(this.searchQuery) ||
@@ -818,14 +1013,16 @@
                         ? `No hubo coincidencias para "${this.searchQuery}". Probá con otro término o limpiá la búsqueda.`
                         : (this.tab === 'library'
                             ? 'Volvé a Catálogo y descargá algún archivo para guardarlo acá.'
-                            : 'Probá seleccionar "Todos" en la barra superior para ver el catálogo completo.');
+                            : (this.tag
+                                ? 'Probá quitar el tag activo o seleccionar "Todos" en la barra superior.'
+                                : 'Probá seleccionar "Todos" en la barra superior para ver el catálogo completo.'));
 
                     area.innerHTML = `
                         <div class="bg-white rounded-2xl border border-dashed border-skybrand-300 p-6 text-center space-y-2">
                             <i class="fa-solid fa-folder-open text-2xl text-skybrand-400"></i>
                             <h3 class="text-xs font-black text-navy-900">${msgTitle}</h3>
                             <p class="text-[11px] text-slate-500 leading-relaxed">${msgDesc}</p>
-                            <button onclick="mobileApp.clearSearch(); mobileApp.switchTab('catalog'); mobileApp.setFilter('all', document.querySelector('[data-type=all]'));" class="mt-1 px-4 py-2 rounded-xl bg-navy-900 text-mint-400 text-xs font-bold">
+                            <button onclick="mobileApp.clearTag(); mobileApp.clearSearch(); mobileApp.switchTab('catalog'); mobileApp.setFilter('all', document.querySelector('[data-type=all]'));" class="mt-1 px-4 py-2 rounded-xl bg-navy-900 text-mint-400 text-xs font-bold">
                                 Ver todo el catálogo
                             </button>
                         </div>
@@ -849,17 +1046,7 @@
 
                     let actionHtml = '';
                     if (prog !== undefined) {
-                        actionHtml = `
-                            <div class="bg-skybrand-50 border border-skybrand-200 rounded-xl p-2.5 space-y-1.5">
-                                <div class="flex justify-between text-[11px] font-bold text-navy-900">
-                                    <span>Descargando a ${this.plan.vel}...</span>
-                                    <span>${prog}%</span>
-                                </div>
-                                <div class="w-full h-2 bg-skybrand-200 rounded-full overflow-hidden">
-                                    <div class="h-full bg-mint-500 transition-all" style="width:${prog}%"></div>
-                                </div>
-                            </div>
-                        `;
+                        actionHtml = this.progressHtml(item.id);
                     } else if (isSaved) {
                         actionHtml = `
                             <div class="flex items-center gap-2">
@@ -888,9 +1075,9 @@
                     return `
                         <article class="bg-white rounded-2xl border border-skybrand-200 overflow-hidden shadow-sm">
                             <div onclick="mobileApp.openViewer(${item.id})" class="aspect-video bg-navy-950 relative border-b border-skybrand-100 cursor-pointer">
-                                <img src="${item.img}" alt="${item.titulo}" class="w-full h-full object-cover">
+                                ${this.thumbHtml(item)}
                                 <span class="absolute top-2 left-2 bg-navy-900/90 text-skybrand-200 text-[10px] font-extrabold px-2 py-0.5 rounded-md uppercase">
-                                    ${item.tipo}
+                                    ${item.ext || item.tipo}
                                 </span>
                                 <span class="absolute top-2 right-2 bg-navy-900/85 text-white text-[10px] font-semibold px-2 py-0.5 rounded-md">
                                     <i class="fa-solid fa-eye text-[9px] text-mint-400 mr-1"></i>Abrir
@@ -906,6 +1093,9 @@
                                 </div>
                                 <h3 onclick="mobileApp.openViewer(${item.id})" class="text-xs font-extrabold text-navy-900 leading-snug cursor-pointer hover:text-skybrand-700">${item.titulo}</h3>
                                 <p class="text-[11px] text-slate-500 leading-relaxed">${item.desc}</p>
+                                <div class="flex flex-wrap gap-1">
+                                    ${(item.tags || []).map(t => `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-skybrand-100 text-skybrand-700">#${TAGS[t]}</span>`).join('')}
+                                </div>
                                 <div class="pt-1.5">${actionHtml}</div>
                             </div>
                         </article>
