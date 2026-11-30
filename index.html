@@ -50,6 +50,10 @@
         .debit-card-gradient {
             background: linear-gradient(135deg, #0A2540 0%, #0284C7 55%, #059669 100%);
         }
+        .fld { width: 100%; padding: 0.55rem 0.75rem; border-radius: 0.75rem; border: 1px solid #BAE6FD; background: rgba(240,247,255,.5); font-size: 0.75rem; color: #0A2540; outline: none; transition: .15s; }
+        .fld:focus { border-color: #00B4D8; box-shadow: 0 0 0 3px #BAE6FD; }
+        .fld::placeholder { color: #94A3B8; }
+        .lbl { display: block; font-size: 11px; font-weight: 700; color: #0A2540; margin-bottom: 0.25rem; }
     </style>
 </head>
 <body class="min-h-screen pb-20 antialiased selection:bg-skybrand-200 selection:text-navy-900">
@@ -214,8 +218,8 @@
                             TV
                         </div>
                         <div>
-                            <div class="text-xs font-black text-white">Martina Gomez</div>
-                            <div class="text-[10px] text-skybrand-200">@martinagomez_tg</div>
+                            <div id="menu-user-name" class="text-xs font-black text-white">Martina Gomez</div>
+                            <div id="menu-user-email" class="text-[10px] text-skybrand-200">martina@correo.com</div>
                         </div>
                     </div>
                     <button onclick="mobileApp.closeMenuDrawer()" class="w-7 h-7 rounded-lg bg-navy-800 hover:bg-navy-700 text-skybrand-200 flex items-center justify-center transition">
@@ -224,21 +228,19 @@
                 </div>
 
                 <div class="space-y-1 text-xs font-semibold text-white mt-3">
-                    <button onclick="mobileApp.showMenuInfo('Editar información de usuario')" class="w-full px-3 py-2.5 rounded-xl hover:bg-white/10 flex items-center gap-2.5 text-left transition">
+                    <button onclick="mobileApp.menuGo('openProfileModal')" class="w-full px-3 py-2.5 rounded-xl hover:bg-white/10 flex items-center gap-2.5 text-left transition">
                         <i class="fa-solid fa-user-pen text-skybrand-400 w-4 text-center"></i>
                         <span>Editar información de usuario</span>
                     </button>
-                    <button onclick="mobileApp.showMenuInfo('Canales conectados de Telegram')" class="w-full px-3 py-2.5 rounded-xl hover:bg-white/10 flex items-center gap-2.5 text-left transition">
+                    <button onclick="mobileApp.menuGo('openChannelsModal')" class="w-full px-3 py-2.5 rounded-xl hover:bg-white/10 flex items-center gap-2.5 text-left transition">
                         <i class="fa-brands fa-telegram text-skybrand-400 w-4 text-center"></i>
                         <span>Canales de Telegram</span>
                     </button>
-                    <button onclick="mobileApp.showMenuInfo('Preferencias de descarga y proxy')" class="w-full px-3 py-2.5 rounded-xl hover:bg-white/10 flex items-center gap-2.5 text-left transition">
+                    <button onclick="mobileApp.menuGo('openPrefsModal')" class="w-full px-3 py-2.5 rounded-xl hover:bg-white/10 flex items-center gap-2.5 text-left transition">
                         <i class="fa-solid fa-sliders text-skybrand-400 w-4 text-center"></i>
-                        <span>Preferencias de descarga</span>
+                        <span>Preferencias de contenido</span>
                     </button>
                 </div>
-
-                <div id="menu-info-box" class="hidden mt-3 p-2.5 rounded-xl bg-white/10 border border-white/15 text-[11px] text-skybrand-100"></div>
 
                 <div class="pt-3 mt-3 border-t border-white/10">
                     <button onclick="mobileApp.logout()" class="w-full py-2.5 px-3 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 font-extrabold text-xs flex items-center justify-center gap-2 transition">
@@ -354,6 +356,117 @@
                     Cerrar vista previa
                 </button>
             </div>
+        </div>
+    </div>
+
+    <!-- MODAL EDITAR INFORMACIÓN DE USUARIO -->
+    <div id="mobile-profile-modal" onclick="if (event.target === this) mobileApp.closeSheet('mobile-profile-modal')" class="fixed inset-0 z-50 bg-navy-950/80 hidden items-end justify-center">
+        <div class="bg-white w-full max-w-[390px] rounded-t-3xl p-4 max-h-[88vh] overflow-y-auto border-t border-skybrand-200">
+            <div class="flex items-center justify-between pb-2.5 mb-3 border-b border-skybrand-100">
+                <div>
+                    <h3 class="text-sm font-black text-navy-900">Editar información de usuario</h3>
+                    <p class="text-[11px] text-slate-500">Actualizá tus datos personales y de acceso</p>
+                </div>
+                <button onclick="mobileApp.closeSheet('mobile-profile-modal')" class="w-8 h-8 rounded-full bg-skybrand-50 text-navy-900 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark text-xs"></i>
+                </button>
+            </div>
+            <div class="space-y-2.5">
+                <div class="grid grid-cols-2 gap-2">
+                    <div><label class="lbl" for="pf-nombre">Nombre</label><input id="pf-nombre" class="fld" type="text"></div>
+                    <div><label class="lbl" for="pf-apellido">Apellido</label><input id="pf-apellido" class="fld" type="text"></div>
+                </div>
+                <div><label class="lbl" for="pf-email">Correo electrónico</label><input id="pf-email" class="fld" type="email"></div>
+                <div><label class="lbl" for="pf-tel">Teléfono</label><input id="pf-tel" class="fld" type="tel"></div>
+                <div class="grid grid-cols-2 gap-2">
+                    <div><label class="lbl" for="pf-dni">DNI / Documento</label><input id="pf-dni" class="fld" type="text" inputmode="numeric"></div>
+                    <div><label class="lbl" for="pf-nac">Fecha de nacimiento</label><input id="pf-nac" class="fld" type="date"></div>
+                </div>
+                <div><label class="lbl" for="pf-pais">País</label><select id="pf-pais" class="fld"><option>Argentina</option><option>Chile</option><option>Uruguay</option><option>Paraguay</option><option>Bolivia</option><option>Perú</option><option>Colombia</option><option>México</option><option>España</option><option>Otro</option></select></div>
+
+                <div class="pt-2 mt-1 border-t border-skybrand-100 space-y-2.5">
+                    <p class="text-[11px] font-black text-navy-900"><i class="fa-solid fa-lock text-skybrand-600 mr-1"></i>Cambiar contraseña <span class="font-medium text-slate-400">(opcional)</span></p>
+                    <input id="pf-pass-actual" class="fld" type="password" placeholder="Contraseña actual" autocomplete="current-password">
+                    <input id="pf-pass-new" class="fld" type="password" placeholder="Contraseña nueva" autocomplete="new-password">
+                    <input id="pf-pass-rep" class="fld" type="password" placeholder="Repetir contraseña nueva" autocomplete="new-password">
+                </div>
+
+                <p id="pf-msg" class="hidden text-[11px] font-semibold rounded-xl p-2.5"></p>
+
+                <div class="grid grid-cols-2 gap-2 pt-1">
+                    <button onclick="mobileApp.closeSheet('mobile-profile-modal')" class="py-2.5 rounded-xl bg-skybrand-50 hover:bg-skybrand-100 text-navy-900 font-bold text-xs border border-skybrand-200">Cancelar</button>
+                    <button onclick="mobileApp.saveProfile()" class="py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-mint-400 font-black text-xs flex items-center justify-center gap-1.5"><i class="fa-solid fa-floppy-disk"></i> Guardar cambios</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL CANALES DE TELEGRAM -->
+    <div id="mobile-channels-modal" onclick="if (event.target === this) mobileApp.closeSheet('mobile-channels-modal')" class="fixed inset-0 z-50 bg-navy-950/80 hidden items-end justify-center">
+        <div class="bg-white w-full max-w-[390px] rounded-t-3xl p-4 max-h-[88vh] overflow-y-auto border-t border-skybrand-200">
+            <div class="flex items-center justify-between pb-2.5 mb-3 border-b border-skybrand-100">
+                <div>
+                    <h3 class="text-sm font-black text-navy-900">Canales de Telegram</h3>
+                    <p class="text-[11px] text-slate-500">Agregá canales con su enlace público</p>
+                </div>
+                <button onclick="mobileApp.closeSheet('mobile-channels-modal')" class="w-8 h-8 rounded-full bg-skybrand-50 text-navy-900 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark text-xs"></i>
+                </button>
+            </div>
+
+            <div class="space-y-2">
+                <label class="lbl" for="ch-input">URL del canal</label>
+                <div class="flex gap-2">
+                    <div class="relative flex-1">
+                        <i class="fa-brands fa-telegram absolute left-3 top-1/2 -translate-y-1/2 text-skybrand-600 text-xs"></i>
+                        <input id="ch-input" class="fld" style="padding-left:2rem" type="text" placeholder="https://t.me/nombre_del_canal" onkeydown="if (event.key === 'Enter') mobileApp.addChannel()">
+                    </div>
+                    <button id="ch-add-btn" onclick="mobileApp.addChannel()" class="px-3.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-mint-400 font-black text-xs flex items-center gap-1.5 flex-shrink-0">
+                        <i class="fa-solid fa-plus"></i> <span>Agregar</span>
+                    </button>
+                </div>
+                <p id="ch-msg" class="hidden text-[11px] font-semibold rounded-xl p-2.5"></p>
+            </div>
+
+            <div class="flex items-center justify-between mt-4 mb-2">
+                <h4 class="text-xs font-black text-navy-900">Mis canales</h4>
+                <span id="ch-count" class="text-[10px] font-extrabold bg-skybrand-100 text-skybrand-700 px-2 py-0.5 rounded-full">0</span>
+            </div>
+            <div id="ch-list" class="space-y-1.5"></div>
+            <p id="ch-mode-hint" class="text-[10px] text-slate-500 mt-3 leading-snug"></p>
+        </div>
+    </div>
+
+    <!-- MODAL PREFERENCIAS DE CONTENIDO -->
+    <div id="mobile-prefs-modal" onclick="if (event.target === this) mobileApp.closeSheet('mobile-prefs-modal')" class="fixed inset-0 z-50 bg-navy-950/80 hidden items-end justify-center">
+        <div class="bg-white w-full max-w-[390px] rounded-t-3xl p-4 max-h-[88vh] overflow-y-auto border-t border-skybrand-200">
+            <div class="flex items-center justify-between pb-2.5 mb-3 border-b border-skybrand-100">
+                <div>
+                    <h3 class="text-sm font-black text-navy-900">Preferencias de contenido</h3>
+                    <p class="text-[11px] text-slate-500">¿De dónde viene lo que ves en el catálogo?</p>
+                </div>
+                <button onclick="mobileApp.closeSheet('mobile-prefs-modal')" class="w-8 h-8 rounded-full bg-skybrand-50 text-navy-900 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark text-xs"></i>
+                </button>
+            </div>
+            <div class="space-y-2">
+                <button id="pref-src-all" onclick="mobileApp.setSourceMode('all')" class="w-full p-3 rounded-xl border text-left flex items-start gap-2.5 transition">
+                    <i class="pref-dot mt-0.5"></i>
+                    <div>
+                        <div class="text-xs font-extrabold text-navy-900">Todo Telegram</div>
+                        <div class="text-[11px] text-slate-500 leading-snug">Muestra archivos de todos los canales públicos, estén o no en tu lista.</div>
+                    </div>
+                </button>
+                <button id="pref-src-mine" onclick="mobileApp.setSourceMode('mine')" class="w-full p-3 rounded-xl border text-left flex items-start gap-2.5 transition">
+                    <i class="pref-dot mt-0.5"></i>
+                    <div>
+                        <div class="text-xs font-extrabold text-navy-900">Solo mis canales</div>
+                        <div class="text-[11px] text-slate-500 leading-snug">Muestra únicamente archivos de los canales que agregaste. <span id="pref-mine-count" class="font-bold text-skybrand-700"></span></div>
+                    </div>
+                </button>
+            </div>
+            <p class="text-[10px] text-slate-500 mt-3 leading-snug">Tu biblioteca offline siempre muestra todo lo que descargaste, sin importar esta opción.</p>
+            <button onclick="mobileApp.closeSheet('mobile-prefs-modal')" class="w-full mt-3 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-mint-400 font-black text-xs">Listo</button>
         </div>
     </div>
 
@@ -513,6 +626,14 @@
                 this.quotaAlertMsg = '';
                 this.progressMap = {};
                 this.frozen = {};
+                this.profile = {
+                    nombre: 'Martina', apellido: 'Gomez', email: 'martina@correo.com',
+                    telefono: '+54 261 555 1234', dni: '36458912', nacimiento: '1996-09-14', pais: 'Argentina'
+                };
+                this.channels = [...new Set(ITEMS_MOBILE.map(i => i.canal))];
+                this.sourceMode = 'all';
+                this.nextItemId = 300;
+                this.verifyingChannel = false;
                 this.tag = null;
                 this.updateHeaderAndQuota();
                 this.render();
@@ -520,7 +641,6 @@
 
             openMenuDrawer() {
                 clearTimeout(this.menuTimer);
-                document.getElementById('menu-info-box').classList.add('hidden');
                 const drawer = document.getElementById('mobile-menu-drawer');
                 const panel = document.getElementById('mobile-menu-panel');
                 drawer.classList.remove('hidden');
@@ -542,10 +662,9 @@
                 }, 300);
             }
 
-            showMenuInfo(sectionName) {
-                const box = document.getElementById('menu-info-box');
-                box.classList.remove('hidden');
-                box.textContent = `Sección "${sectionName}" disponible en el flujo de cuenta del mockup.`;
+            menuGo(method) {
+                this.closeMenuDrawer();
+                setTimeout(() => this[method](), 250);
             }
 
             logout() {
@@ -939,6 +1058,198 @@
                     `Cupo offline hoy: ${this.dailyDownloadsUsed} de ${this.plan.maxDiario} descargas usadas`;
             }
 
+            openSheet(id) {
+                const m = document.getElementById(id);
+                m.classList.remove('hidden');
+                m.classList.add('flex');
+            }
+
+            closeSheet(id) {
+                const m = document.getElementById(id);
+                m.classList.add('hidden');
+                m.classList.remove('flex');
+            }
+
+            showSheetMsg(id, text, ok) {
+                const el = document.getElementById(id);
+                el.textContent = text;
+                el.className = 'text-[11px] font-semibold rounded-xl p-2.5 ' +
+                    (ok ? 'bg-mint-100 text-mint-700 border border-mint-400/40' : 'bg-rose-50 text-rose-600 border border-rose-200');
+            }
+
+            // ---------- Perfil ----------
+            openProfileModal() {
+                const p = this.profile;
+                document.getElementById('pf-nombre').value = p.nombre;
+                document.getElementById('pf-apellido').value = p.apellido;
+                document.getElementById('pf-email').value = p.email;
+                document.getElementById('pf-tel').value = p.telefono;
+                document.getElementById('pf-dni').value = p.dni;
+                document.getElementById('pf-nac').value = p.nacimiento;
+                document.getElementById('pf-pais').value = p.pais;
+                ['pf-pass-actual', 'pf-pass-new', 'pf-pass-rep'].forEach(i => document.getElementById(i).value = '');
+                document.getElementById('pf-msg').className = 'hidden';
+                this.openSheet('mobile-profile-modal');
+            }
+
+            saveProfile() {
+                const v = id => document.getElementById(id).value.trim();
+                if (!v('pf-nombre') || !v('pf-email')) {
+                    return this.showSheetMsg('pf-msg', 'El nombre y el correo no pueden quedar vacíos.', false);
+                }
+                if (v('pf-pass-new') && v('pf-pass-new') !== v('pf-pass-rep')) {
+                    return this.showSheetMsg('pf-msg', 'Las contraseñas nuevas no coinciden.', false);
+                }
+                this.profile = {
+                    nombre: v('pf-nombre'), apellido: v('pf-apellido'), email: v('pf-email'),
+                    telefono: v('pf-tel'), dni: v('pf-dni'), nacimiento: v('pf-nac'), pais: document.getElementById('pf-pais').value
+                };
+                this.updateMenuUser();
+                this.showSheetMsg('pf-msg', 'Cambios guardados correctamente.', true);
+                setTimeout(() => this.closeSheet('mobile-profile-modal'), 900);
+            }
+
+            updateMenuUser() {
+                const p = this.profile;
+                document.getElementById('menu-user-name').textContent = `${p.nombre} ${p.apellido}`.trim();
+                document.getElementById('menu-user-email').textContent = p.email;
+            }
+
+            // ---------- Canales ----------
+            openChannelsModal() {
+                document.getElementById('ch-input').value = '';
+                document.getElementById('ch-msg').className = 'hidden';
+                this.renderChannelsList();
+                this.openSheet('mobile-channels-modal');
+            }
+
+            parseChannel(raw) {
+                const m = raw.trim().match(/^(?:https?:\/\/)?(?:t\.me\/|telegram\.me\/)?@?([A-Za-z][A-Za-z0-9_]{3,31})\/?$/);
+                return m ? '@' + m[1] : null;
+            }
+
+            addChannel() {
+                if (this.verifyingChannel) return;
+                const handle = this.parseChannel(document.getElementById('ch-input').value);
+                if (!handle) {
+                    return this.showSheetMsg('ch-msg', 'Esa URL no parece de un canal de Telegram. Probá con https://t.me/nombre_del_canal', false);
+                }
+                if (this.channels.some(c => c.toLowerCase() === handle.toLowerCase())) {
+                    return this.showSheetMsg('ch-msg', `${handle} ya está en tu lista.`, false);
+                }
+
+                this.verifyingChannel = true;
+                document.getElementById('ch-msg').className = 'hidden';
+                const btn = document.getElementById('ch-add-btn');
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Verificando canal…</span>';
+
+                setTimeout(() => {
+                    this.channels.push(handle);
+                    const added = this.generateChannelItems(handle);
+                    this.verifyingChannel = false;
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fa-solid fa-plus"></i> <span>Agregar</span>';
+                    document.getElementById('ch-input').value = '';
+                    this.showSheetMsg('ch-msg', added ? `Canal ${handle} agregado: ${added} archivos nuevos en tu catálogo.` : `Canal ${handle} agregado.`, true);
+                    this.renderChannelsList();
+                    this.render();
+                }, 2500);
+            }
+
+            removeChannel(handle) {
+                this.channels = this.channels.filter(c => c !== handle);
+                document.getElementById('ch-msg').className = 'hidden';
+                this.renderChannelsList();
+                this.render();
+            }
+
+            generateChannelItems(handle) {
+                if (ITEMS_MOBILE.some(i => i.canal.toLowerCase() === handle.toLowerCase())) return 0;
+                const base = id => ITEMS_MOBILE.find(i => i.id === id);
+                const kinds = [
+                    { tipo: 'video', src: base(201), titulo: 'Video destacado de', desc: 'Video compartido recientemente en el canal.', size: ['215.4 MB', '680.0 MB', '1.1 GB'] },
+                    { tipo: 'pdf', src: base(202), titulo: 'Material en PDF de', desc: 'Documento PDF publicado en el canal.', size: ['18.2 MB', '64.7 MB', '120.3 MB'] },
+                    { tipo: 'photo', src: base(203), titulo: 'Galería de imágenes de', desc: 'Imágenes compartidas por los administradores del canal.', size: ['22.5 MB', '35.1 MB', '71.9 MB'] },
+                    { tipo: 'audio', src: base(206), titulo: 'Audio reciente de', desc: 'Audio publicado en el canal.', size: ['9.8 MB', '48.3 MB', '96.0 MB'] }
+                ];
+                const keys = Object.keys(TAGS);
+                let h = 0;
+                for (const ch of handle.toLowerCase()) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+                const first = h % kinds.length;
+                const picks = [kinds[first], kinds[(first + 1 + (h >> 3) % 3) % kinds.length]];
+
+                picks.forEach((k, idx) => {
+                    const tags = [keys[(h + idx) % keys.length]];
+                    const second = keys[(h + idx * 2 + 1) % keys.length];
+                    if (second !== tags[0]) tags.push(second);
+                    const item = {
+                        id: this.nextItemId++,
+                        tags,
+                        titulo: `${k.titulo} ${handle}`,
+                        tipo: k.tipo,
+                        tamanio: k.size[(h + idx) % 3],
+                        fecha: 'Recién agregado',
+                        canal: handle,
+                        desc: k.desc,
+                        img: k.src.img
+                    };
+                    if (k.src.mediaUrl) item.mediaUrl = k.src.mediaUrl;
+                    if (k.src.pdfSummary) item.pdfSummary = k.src.pdfSummary;
+                    ITEMS_MOBILE.unshift(item);
+                });
+                return picks.length;
+            }
+
+            renderChannelsList() {
+                document.getElementById('ch-count').textContent = this.channels.length;
+                const list = document.getElementById('ch-list');
+                list.innerHTML = this.channels.length ? this.channels.map(c => {
+                    const n = ITEMS_MOBILE.filter(i => i.canal.toLowerCase() === c.toLowerCase()).length;
+                    return `
+                        <div class="flex items-center gap-2.5 p-2.5 rounded-xl border border-skybrand-200 bg-skybrand-50/50">
+                            <div class="w-8 h-8 rounded-xl bg-navy-900 text-skybrand-400 flex items-center justify-center flex-shrink-0">
+                                <i class="fa-brands fa-telegram"></i>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <div class="text-xs font-extrabold text-navy-900 truncate">${c}</div>
+                                <div class="text-[10px] text-slate-500">${n} ${n === 1 ? 'archivo' : 'archivos'} en el catálogo</div>
+                            </div>
+                            <button onclick="mobileApp.removeChannel('${c}')" title="Quitar canal" class="w-8 h-8 rounded-lg bg-white text-rose-500 border border-skybrand-200 flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-trash-can text-xs"></i>
+                            </button>
+                        </div>`;
+                }).join('') : '<p class="text-[11px] text-slate-500 text-center py-3">Todavía no agregaste ningún canal.</p>';
+                document.getElementById('ch-mode-hint').textContent = this.sourceMode === 'mine'
+                    ? 'Estás viendo solo el contenido de tus canales (podés cambiarlo en Preferencias de contenido).'
+                    : 'Estás viendo contenido de todo Telegram (podés cambiarlo en Preferencias de contenido).';
+            }
+
+            // ---------- Preferencias de contenido ----------
+            openPrefsModal() {
+                this.paintPrefs();
+                this.openSheet('mobile-prefs-modal');
+            }
+
+            setSourceMode(mode) {
+                this.sourceMode = mode;
+                this.screenState = 'ideal';
+                this.paintPrefs();
+                this.render();
+            }
+
+            paintPrefs() {
+                ['all', 'mine'].forEach(m => {
+                    const btn = document.getElementById('pref-src-' + m);
+                    const on = this.sourceMode === m;
+                    btn.className = 'w-full p-3 rounded-xl border text-left flex items-start gap-2.5 transition ' +
+                        (on ? 'border-mint-500 bg-mint-100/60' : 'border-skybrand-200 bg-white hover:bg-skybrand-50');
+                    btn.querySelector('.pref-dot').className = 'pref-dot mt-0.5 ' +
+                        (on ? 'fa-solid fa-circle-check text-mint-600' : 'fa-regular fa-circle text-skybrand-400');
+                });
+                document.getElementById('pref-mine-count').textContent = `(${this.channels.length} ${this.channels.length === 1 ? 'canal' : 'canales'})`;
+            }
+
             thumbHtml(item) {
                 if (item.img) {
                     return `<img src="${item.img}" alt="${item.titulo}" class="w-full h-full object-cover">`;
@@ -987,6 +1298,11 @@
                     ? ITEMS_MOBILE.filter(i => this.offlineIds.includes(i.id))
                     : ITEMS_MOBILE;
 
+                if (this.tab === 'catalog' && this.sourceMode === 'mine') {
+                    const mine = new Set(this.channels.map(c => c.toLowerCase()));
+                    list = list.filter(i => mine.has(i.canal.toLowerCase()));
+                }
+
                 if (this.filter !== 'all') {
                     list = list.filter(i => i.tipo === this.filter);
                 }
@@ -1004,6 +1320,7 @@
                 }
 
                 if (this.screenState === 'empty' || list.length === 0) {
+                    const needChannels = this.tab === 'catalog' && this.sourceMode === 'mine' && this.channels.length === 0 && !this.searchQuery;
                     const msgTitle = this.searchQuery
                         ? 'No se encontraron archivos en Telegram'
                         : (this.tab === 'library'
@@ -1020,11 +1337,15 @@
                     area.innerHTML = `
                         <div class="bg-white rounded-2xl border border-dashed border-skybrand-300 p-6 text-center space-y-2">
                             <i class="fa-solid fa-folder-open text-2xl text-skybrand-400"></i>
-                            <h3 class="text-xs font-black text-navy-900">${msgTitle}</h3>
-                            <p class="text-[11px] text-slate-500 leading-relaxed">${msgDesc}</p>
+                            <h3 class="text-xs font-black text-navy-900">${needChannels ? 'Todavía no agregaste canales' : msgTitle}</h3>
+                            <p class="text-[11px] text-slate-500 leading-relaxed">${needChannels ? 'Estás viendo solo tus canales. Agregá uno con su URL para que aparezca contenido.' : msgDesc}</p>
+                            ${needChannels ? `
+                            <button onclick="mobileApp.openChannelsModal()" class="mt-1 px-4 py-2 rounded-xl bg-navy-900 text-mint-400 text-xs font-bold">
+                                Agregar un canal
+                            </button>` : `
                             <button onclick="mobileApp.clearTag(); mobileApp.clearSearch(); mobileApp.switchTab('catalog'); mobileApp.setFilter('all', document.querySelector('[data-type=all]'));" class="mt-1 px-4 py-2 rounded-xl bg-navy-900 text-mint-400 text-xs font-bold">
                                 Ver todo el catálogo
-                            </button>
+                            </button>`}
                         </div>
                     `;
                     return;
