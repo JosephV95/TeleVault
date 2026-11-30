@@ -50,30 +50,81 @@
         .debit-card-gradient {
             background: linear-gradient(135deg, #0A2540 0%, #0284C7 55%, #059669 100%);
         }
+        #mobile-main-area { display: grid; gap: .875rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+        #mobile-main-area > :not(article) { grid-column: 1 / -1; }
         .fld { width: 100%; padding: 0.55rem 0.75rem; border-radius: 0.75rem; border: 1px solid #BAE6FD; background: rgba(240,247,255,.5); font-size: 0.75rem; color: #0A2540; outline: none; transition: .15s; }
         .fld:focus { border-color: #00B4D8; box-shadow: 0 0 0 3px #BAE6FD; }
         .fld::placeholder { color: #94A3B8; }
         .lbl { display: block; font-size: 11px; font-weight: 700; color: #0A2540; margin-bottom: 0.25rem; }
     </style>
 </head>
-<body class="min-h-screen pb-20 antialiased selection:bg-skybrand-200 selection:text-navy-900">
+<body class="min-h-screen pb-20 lg:pb-0 antialiased selection:bg-skybrand-200 selection:text-navy-900">
 
-    <!-- Contenedor viewport móvil (390px en escritorio, 100% en celular) -->
-    <div class="max-w-[390px] mx-auto min-h-screen bg-skybrand-50 shadow-2xl border-x border-skybrand-200 flex flex-col justify-between relative">
+    <!-- BARRA LATERAL IZQUIERDA (SOLO ESCRITORIO) -->
+    <aside id="desktop-sidebar" class="hidden lg:flex fixed inset-y-0 left-0 w-60 z-40 flex-col justify-between bg-gradient-to-b from-navy-950 via-navy-900 to-navy-800 text-white border-r border-navy-800">
+        <div>
+            <div class="px-4 py-4 flex items-center gap-2.5 border-b border-white/10">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-skybrand-600 to-mint-500 flex items-center justify-center flex-shrink-0">
+                    <i class="fa-brands fa-telegram text-lg"></i>
+                </div>
+                <div class="flex items-center gap-1.5">
+                    <span class="text-base font-black tracking-tight">TeleVault</span>
+                    <span class="text-[9px] px-1.5 py-0.5 rounded bg-mint-500/20 text-mint-400 font-bold border border-mint-400/30">WEB</span>
+                </div>
+            </div>
+            <nav class="p-3 space-y-1 text-xs font-semibold">
+                <button data-nav="catalog" onclick="mobileApp.switchTab('catalog')" class="w-full px-3 py-2.5 rounded-xl flex items-center gap-2.5 text-left transition hover:bg-white/10 bg-white/10 text-mint-400">
+                    <i class="fa-solid fa-compass w-4 text-center"></i><span>Catálogo</span>
+                </button>
+                <button data-nav="library" onclick="mobileApp.switchTab('library')" class="w-full px-3 py-2.5 rounded-xl flex items-center gap-2.5 text-left transition hover:bg-white/10 text-skybrand-100">
+                    <i class="fa-solid fa-bookmark w-4 text-center"></i><span class="flex-1">Biblioteca offline</span>
+                    <span id="side-lib-badge" class="bg-mint-500 text-navy-950 text-[10px] font-black px-1.5 rounded-full">0</span>
+                </button>
+                <div class="pt-2 mt-2 border-t border-white/10"></div>
+                <button onclick="mobileApp.openChannelsModal()" class="w-full px-3 py-2.5 rounded-xl flex items-center gap-2.5 text-left transition hover:bg-white/10 text-skybrand-100">
+                    <i class="fa-brands fa-telegram w-4 text-center text-skybrand-400"></i><span>Canales de Telegram</span>
+                </button>
+                <button onclick="mobileApp.openPrefsModal()" class="w-full px-3 py-2.5 rounded-xl flex items-center gap-2.5 text-left transition hover:bg-white/10 text-skybrand-100">
+                    <i class="fa-solid fa-sliders w-4 text-center text-skybrand-400"></i><span>Preferencias de contenido</span>
+                </button>
+                <button onclick="mobileApp.openPlansModal()" class="w-full px-3 py-2.5 rounded-xl flex items-center gap-2.5 text-left transition hover:bg-white/10 text-skybrand-100">
+                    <i class="fa-solid fa-gauge-high w-4 text-center text-skybrand-400"></i><span>Planes y velocidad</span>
+                </button>
+                <button onclick="mobileApp.openProfileModal()" class="w-full px-3 py-2.5 rounded-xl flex items-center gap-2.5 text-left transition hover:bg-white/10 text-skybrand-100">
+                    <i class="fa-solid fa-user-pen w-4 text-center text-skybrand-400"></i><span>Editar información de usuario</span>
+                </button>
+            </nav>
+        </div>
+        <div class="p-3 border-t border-white/10 space-y-2.5">
+            <div class="flex items-center gap-2.5 px-1">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-skybrand-600 to-mint-500 flex items-center justify-center font-black text-xs flex-shrink-0">TV</div>
+                <div class="min-w-0">
+                    <div id="side-user-name" class="text-xs font-black text-white truncate">Martina Gomez</div>
+                    <div id="side-user-email" class="text-[10px] text-skybrand-200 truncate">martina@correo.com</div>
+                </div>
+            </div>
+            <button onclick="mobileApp.logout()" class="w-full py-2.5 px-3 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 font-extrabold text-xs flex items-center justify-center gap-2 transition">
+                <i class="fa-solid fa-right-from-bracket"></i><span>Cerrar sesión</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Contenedor responsive: celular/tableta (hasta 768px) y escritorio con barra lateral (1024px o más) -->
+    <div class="w-full max-w-3xl mx-auto lg:max-w-none lg:mr-0 lg:ml-60 lg:w-auto min-h-screen bg-skybrand-50 shadow-2xl lg:shadow-none border-x border-skybrand-200 lg:border-x-0 flex flex-col justify-between relative">
 
         <div>
             <!-- HEADER MOBILE -->
-            <header class="bg-navy-900 text-white sticky top-0 z-30 shadow-md">
-                <div class="px-3.5 py-2.5 flex items-center justify-between gap-2">
+            <header class="bg-navy-900 text-white sticky top-0 z-30 shadow-md lg:grid lg:grid-cols-2 lg:items-center">
+                <div class="px-3.5 py-2.5 flex items-center justify-between gap-2 lg:col-span-2 lg:px-5">
                     <div class="flex items-center gap-2 min-w-0">
-                        <button onclick="mobileApp.openMenuDrawer()" title="Menú de usuario" class="w-8 h-8 rounded-xl bg-navy-800 hover:bg-navy-700 text-skybrand-200 flex items-center justify-center flex-shrink-0 transition">
+                        <button onclick="mobileApp.openMenuDrawer()" title="Menú de usuario" class="lg:hidden w-8 h-8 rounded-xl bg-navy-800 hover:bg-navy-700 text-skybrand-200 flex items-center justify-center flex-shrink-0 transition">
                             <i class="fa-solid fa-bars text-xs"></i>
                         </button>
-                        <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-skybrand-600 to-mint-500 flex items-center justify-center flex-shrink-0">
+                        <div class="lg:hidden w-8 h-8 rounded-xl bg-gradient-to-tr from-skybrand-600 to-mint-500 flex items-center justify-center flex-shrink-0">
                             <i class="fa-brands fa-telegram text-base"></i>
                         </div>
                         <div class="truncate">
-                            <div class="flex items-center gap-1.5">
+                            <div class="flex items-center gap-1.5 lg:hidden">
                                 <span class="text-sm font-black tracking-tight">TeleVault</span>
                                 <span class="text-[9px] px-1.5 py-0.5 rounded bg-mint-500/20 text-mint-400 font-bold border border-mint-400/30">MOBILE</span>
                             </div>
@@ -89,7 +140,7 @@
                 </div>
 
                 <!-- FILTROS MULTIMEDIA HORIZONTALES -->
-                <div class="bg-navy-950/90 border-t border-navy-800 px-2.5 py-1.5 flex items-center gap-1 overflow-x-auto no-scrollbar text-[11px] font-semibold">
+                <div class="bg-navy-950/90 border-t border-navy-800 px-2.5 lg:px-5 py-1.5 flex items-center gap-1 overflow-x-auto no-scrollbar text-[11px] font-semibold">
                     <button data-type="all" onclick="mobileApp.setFilter('all', this)" class="filter-chip bg-skybrand-600 text-white px-2 py-1 rounded-lg whitespace-nowrap flex items-center gap-1">
                         <i class="fa-solid fa-border-all text-[10px]"></i> Todos
                     </button>
@@ -111,7 +162,7 @@
                 </div>
 
                 <!-- BUSCADOR COMPACTO DE CONTENIDO EN TELEGRAM -->
-                <div class="bg-navy-950 border-t border-navy-800/80 px-3 py-2">
+                <div class="bg-navy-950 border-t border-navy-800/80 px-3 lg:px-5 py-2">
                     <div class="relative flex items-center">
                         <i class="fa-solid fa-magnifying-glass text-skybrand-400 text-[11px] absolute left-3 pointer-events-none"></i>
                         <input
@@ -134,8 +185,10 @@
                 </div>
             </header>
 
+            <div class="lg:grid lg:grid-cols-[minmax(0,1fr)_320px]">
+            <div class="min-w-0">
             <!-- TAGS POR CATEGORÍA (NO FIJOS: SE DESPLAZAN CON EL CONTENIDO) -->
-            <div class="bg-white border-b border-skybrand-200 px-3.5 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar text-[11px] font-semibold">
+            <div class="bg-white border-b border-skybrand-200 px-3.5 lg:px-5 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar text-[11px] font-semibold">
                 <button data-tag="educativo" onclick="mobileApp.setTag('educativo', this)" class="tag-chip border border-skybrand-200 bg-white text-navy-900 px-2.5 py-1 rounded-full whitespace-nowrap flex-shrink-0 transition">#Educativo</button>
                 <button data-tag="gaming" onclick="mobileApp.setTag('gaming', this)" class="tag-chip border border-skybrand-200 bg-white text-navy-900 px-2.5 py-1 rounded-full whitespace-nowrap flex-shrink-0 transition">#Gaming</button>
                 <button data-tag="musica" onclick="mobileApp.setTag('musica', this)" class="tag-chip border border-skybrand-200 bg-white text-navy-900 px-2.5 py-1 rounded-full whitespace-nowrap flex-shrink-0 transition">#Música</button>
@@ -145,7 +198,7 @@
             </div>
 
             <!-- BANNER BIZARRO / HUMOR -->
-            <div class="bg-gradient-to-r from-skybrand-100 to-mint-50 border-b border-skybrand-200 px-3.5 py-2 flex items-center justify-between gap-2">
+            <div class="bg-gradient-to-r from-skybrand-100 to-mint-50 border-b border-skybrand-200 px-3.5 lg:px-5 py-2 flex items-center justify-between gap-2">
                 <p id="humor-text" class="text-[11px] text-navy-900 font-medium leading-snug transition-opacity duration-300">
                     ¿Cansado de descargar a 35 KB/s? ¡Pagá el plan tope de gama y subí a unos gloriosos 85 KB/s!
                 </p>
@@ -155,7 +208,7 @@
             </div>
 
             <!-- SELECTOR DE ESTADOS UX (PARA PRUEBAS Y CAPTURAS DEL INFORME) -->
-            <div class="px-3.5 pt-3">
+            <div class="px-3.5 lg:px-5 pt-3">
                 <div class="bg-white rounded-xl border border-skybrand-200 p-2">
                     <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5 flex items-center justify-between">
                         <span>Estado de pantalla (UX)</span>
@@ -171,7 +224,7 @@
             </div>
 
             <!-- AVISO OFFLINE BIZARRO + CUPO DIARIO -->
-            <div class="px-3.5 pt-2.5 space-y-1.5">
+            <div class="px-3.5 lg:px-5 pt-2.5 space-y-1.5">
                 <div class="bg-white rounded-xl border border-skybrand-200 p-2.5 flex items-center justify-between gap-2">
                     <div class="flex items-center gap-2 min-w-0">
                         <i class="fa-solid fa-wifi text-amber-500 text-xs flex-shrink-0"></i>
@@ -191,13 +244,36 @@
             </div>
 
             <!-- ÁREA DINÁMICA PRINCIPAL -->
-            <div id="mobile-main-area" class="p-3.5 space-y-3.5">
+            <div id="mobile-main-area" class="p-3.5 lg:p-5">
                 <!-- Se renderiza según estado y filtro -->
+            </div>
+            </div>
+
+            <!-- PANEL DERECHO (SOLO ESCRITORIO): resumen, detalle, descargas y canales -->
+            <aside id="desktop-rail" class="hidden lg:block border-l border-skybrand-200 bg-skybrand-50/60">
+                <div class="lg:sticky lg:top-[6.5rem] max-h-[calc(100vh-6.5rem)] overflow-y-auto no-scrollbar p-4 space-y-3">
+                    <section id="rail-summary" class="bg-white rounded-2xl border border-skybrand-200 p-3.5"></section>
+                    <section id="rail-detail" class="bg-white rounded-2xl border border-skybrand-200 p-3.5"></section>
+                    <section id="rail-downloads" class="bg-white rounded-2xl border border-skybrand-200 p-3.5"></section>
+                    <section class="bg-white rounded-2xl border border-skybrand-200 p-3.5">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-xs font-black text-navy-900 flex items-center gap-1.5"><i class="fa-brands fa-telegram text-skybrand-600"></i> Mis canales</h3>
+                            <span id="rail-ch-count" class="text-[10px] font-extrabold bg-skybrand-100 text-skybrand-700 px-2 py-0.5 rounded-full">0</span>
+                        </div>
+                        <div class="flex gap-1.5 mt-2.5">
+                            <input id="rail-ch-input" class="fld flex-1 min-w-0" type="text" placeholder="https://t.me/canal" onkeydown="if (event.key === 'Enter') mobileApp.addChannel('rail')">
+                            <button id="rail-ch-add" title="Agregar canal" onclick="mobileApp.addChannel('rail')" class="px-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-mint-400 text-xs flex-shrink-0"><i class="fa-solid fa-plus"></i></button>
+                        </div>
+                        <p id="rail-ch-msg" class="hidden mt-2 text-[11px] font-semibold rounded-xl p-2.5"></p>
+                        <div id="rail-ch-list" class="mt-2.5 space-y-1.5"></div>
+                    </section>
+                </div>
+            </aside>
             </div>
         </div>
 
         <!-- BARRA INFERIOR FIJA (CATÁLOGO / BIBLIOTECA OFFLINE) -->
-        <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] bg-navy-900 text-white border-t border-navy-800 px-4 py-2 flex items-center justify-around z-30">
+        <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-3xl lg:hidden bg-navy-900 text-white border-t border-navy-800 px-4 py-2 flex items-center justify-around z-30">
             <button onclick="mobileApp.switchTab('catalog')" id="tab-catalog" class="flex flex-col items-center gap-0.5 text-mint-400 text-[11px] font-bold py-1 px-4 rounded-xl">
                 <i class="fa-solid fa-compass text-sm"></i>
                 <span>Catálogo</span>
@@ -210,8 +286,8 @@
         </nav>
 
         <!-- MENÚ DESPLEGABLE (3 BARRITAS) ALINEADO AL CONTENEDOR MOBILE -->
-        <div id="mobile-menu-drawer" onclick="if (event.target === this) mobileApp.closeMenuDrawer()" class="fixed inset-y-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-50 bg-navy-950/75 hidden items-start opacity-0 transition-opacity duration-300">
-            <div id="mobile-menu-panel" class="w-full bg-gradient-to-b from-navy-950 via-navy-900 to-navy-800 rounded-b-3xl p-4 shadow-2xl border-b border-mint-500/30 -translate-y-full transition-transform duration-300 ease-out">
+        <div id="mobile-menu-drawer" onclick="if (event.target === this) mobileApp.closeMenuDrawer()" class="fixed inset-y-0 left-1/2 -translate-x-1/2 w-full max-w-3xl lg:hidden z-50 bg-navy-950/75 hidden items-start opacity-0 transition-opacity duration-300">
+            <div id="mobile-menu-panel" class="w-full sm:max-w-sm bg-gradient-to-b from-navy-950 via-navy-900 to-navy-800 rounded-b-3xl p-4 shadow-2xl border-b border-mint-500/30 -translate-y-full transition-transform duration-300 ease-out">
                 <div class="flex items-center justify-between pb-3 border-b border-white/10">
                     <div class="flex items-center gap-2.5">
                         <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-skybrand-600 to-mint-500 text-white flex items-center justify-center font-black text-xs">
@@ -253,8 +329,8 @@
     </div>
 
     <!-- MODAL DE LOS 3 PLANES MOBILE -->
-    <div id="mobile-plans-modal" class="fixed inset-0 z-50 bg-navy-950/80 hidden items-end justify-center">
-        <div class="bg-white w-full max-w-[390px] rounded-t-3xl p-4 max-h-[82vh] overflow-y-auto border-t border-skybrand-200">
+    <div id="mobile-plans-modal" class="fixed inset-0 z-50 bg-navy-950/80 hidden items-end md:items-center justify-center md:p-4">
+        <div class="bg-white w-full max-w-[390px] md:max-w-lg rounded-t-3xl md:rounded-3xl p-4 max-h-[82vh] overflow-y-auto border-t border-skybrand-200">
             <div class="flex items-center justify-between pb-2.5 mb-3 border-b border-skybrand-100">
                 <div>
                     <h3 class="text-sm font-black text-navy-900">Planes de Velocidad y Cupo</h3>
@@ -269,8 +345,8 @@
     </div>
 
     <!-- MODAL PASARELA DE PAGO (PLANES 2 Y 3) -->
-    <div id="mobile-payment-modal" class="fixed inset-0 z-50 bg-navy-950/85 hidden items-end justify-center">
-        <div class="bg-white w-full max-w-[390px] rounded-t-3xl p-4 max-h-[88vh] overflow-y-auto border-t border-skybrand-200">
+    <div id="mobile-payment-modal" class="fixed inset-0 z-50 bg-navy-950/85 hidden items-end md:items-center justify-center md:p-4">
+        <div class="bg-white w-full max-w-[390px] md:max-w-lg rounded-t-3xl md:rounded-3xl p-4 max-h-[88vh] overflow-y-auto border-t border-skybrand-200">
             <div class="flex items-center justify-between pb-2.5 mb-3 border-b border-skybrand-100">
                 <div>
                     <h3 class="text-sm font-black text-navy-900 flex items-center gap-1.5">
@@ -338,7 +414,7 @@
 
     <!-- MODAL VISOR BÁSICO POR TIPO DE ARCHIVO -->
     <div id="mobile-viewer-modal" class="fixed inset-0 z-50 bg-navy-950/85 hidden items-center justify-center p-4">
-        <div class="bg-white w-full max-w-[360px] rounded-3xl overflow-hidden shadow-2xl border border-skybrand-200">
+        <div class="bg-white w-full max-w-[360px] md:max-w-2xl rounded-3xl overflow-hidden shadow-2xl border border-skybrand-200">
             <div class="bg-navy-900 text-white px-4 py-3 flex items-center justify-between gap-2">
                 <div class="min-w-0">
                     <span id="viewer-type-badge" class="text-[9px] font-extrabold uppercase px-2 py-0.5 rounded bg-mint-500/20 text-mint-400">TIPO</span>
@@ -360,8 +436,8 @@
     </div>
 
     <!-- MODAL EDITAR INFORMACIÓN DE USUARIO -->
-    <div id="mobile-profile-modal" onclick="if (event.target === this) mobileApp.closeSheet('mobile-profile-modal')" class="fixed inset-0 z-50 bg-navy-950/80 hidden items-end justify-center">
-        <div class="bg-white w-full max-w-[390px] rounded-t-3xl p-4 max-h-[88vh] overflow-y-auto border-t border-skybrand-200">
+    <div id="mobile-profile-modal" onclick="if (event.target === this) mobileApp.closeSheet('mobile-profile-modal')" class="fixed inset-0 z-50 bg-navy-950/80 hidden items-end md:items-center justify-center md:p-4">
+        <div class="bg-white w-full max-w-[390px] md:max-w-lg rounded-t-3xl md:rounded-3xl p-4 max-h-[88vh] overflow-y-auto border-t border-skybrand-200">
             <div class="flex items-center justify-between pb-2.5 mb-3 border-b border-skybrand-100">
                 <div>
                     <h3 class="text-sm font-black text-navy-900">Editar información de usuario</h3>
@@ -402,8 +478,8 @@
     </div>
 
     <!-- MODAL CANALES DE TELEGRAM -->
-    <div id="mobile-channels-modal" onclick="if (event.target === this) mobileApp.closeSheet('mobile-channels-modal')" class="fixed inset-0 z-50 bg-navy-950/80 hidden items-end justify-center">
-        <div class="bg-white w-full max-w-[390px] rounded-t-3xl p-4 max-h-[88vh] overflow-y-auto border-t border-skybrand-200">
+    <div id="mobile-channels-modal" onclick="if (event.target === this) mobileApp.closeSheet('mobile-channels-modal')" class="fixed inset-0 z-50 bg-navy-950/80 hidden items-end md:items-center justify-center md:p-4">
+        <div class="bg-white w-full max-w-[390px] md:max-w-lg rounded-t-3xl md:rounded-3xl p-4 max-h-[88vh] overflow-y-auto border-t border-skybrand-200">
             <div class="flex items-center justify-between pb-2.5 mb-3 border-b border-skybrand-100">
                 <div>
                     <h3 class="text-sm font-black text-navy-900">Canales de Telegram</h3>
@@ -438,8 +514,8 @@
     </div>
 
     <!-- MODAL PREFERENCIAS DE CONTENIDO -->
-    <div id="mobile-prefs-modal" onclick="if (event.target === this) mobileApp.closeSheet('mobile-prefs-modal')" class="fixed inset-0 z-50 bg-navy-950/80 hidden items-end justify-center">
-        <div class="bg-white w-full max-w-[390px] rounded-t-3xl p-4 max-h-[88vh] overflow-y-auto border-t border-skybrand-200">
+    <div id="mobile-prefs-modal" onclick="if (event.target === this) mobileApp.closeSheet('mobile-prefs-modal')" class="fixed inset-0 z-50 bg-navy-950/80 hidden items-end md:items-center justify-center md:p-4">
+        <div class="bg-white w-full max-w-[390px] md:max-w-lg rounded-t-3xl md:rounded-3xl p-4 max-h-[88vh] overflow-y-auto border-t border-skybrand-200">
             <div class="flex items-center justify-between pb-2.5 mb-3 border-b border-skybrand-100">
                 <div>
                     <h3 class="text-sm font-black text-navy-900">Preferencias de contenido</h3>
@@ -634,6 +710,8 @@
                 this.sourceMode = 'all';
                 this.nextItemId = 300;
                 this.verifyingChannel = false;
+                this.selectedId = null;
+                this.dlMeta = {};
                 this.tag = null;
                 this.updateHeaderAndQuota();
                 this.render();
@@ -740,6 +818,7 @@
 
             switchTab(tabName) {
                 this.tab = tabName;
+                this.syncNav();
                 this.screenState = 'ideal';
                 this.quotaAlertMsg = '';
                 const catBtn = document.getElementById('tab-catalog');
@@ -964,6 +1043,7 @@
                 const total = plan.ms;                  // duración objetivo (ms)
                 const cap = plan.congela ? 99 : 100;    // el plan gratuito nunca pasa de 99 %
                 const t0 = Date.now();
+                this.dlMeta[id] = { t0, total, congela: !!plan.congela };
                 let pct = 3;
                 let stallUntil = 0;
 
@@ -1037,6 +1117,12 @@
                 const barEl = document.querySelector(`[data-prog-bar="${id}"]`);
                 if (pctEl) pctEl.textContent = `${Math.floor(p)}%`;
                 if (barEl) barEl.style.width = `${p}%`;
+                const rPct = document.querySelector(`[data-rail-pct="${id}"]`);
+                const rBar = document.querySelector(`[data-rail-bar="${id}"]`);
+                const rEta = document.querySelector(`[data-rail-eta="${id}"]`);
+                if (rPct) rPct.textContent = `${Math.floor(p)}%`;
+                if (rBar) rBar.style.width = `${p}%`;
+                if (rEta) rEta.textContent = this.etaText(id);
             }
 
             removeOffline(id) {
@@ -1049,6 +1135,7 @@
                 const n = this.offlineIds.length;
                 document.getElementById('offline-counter').textContent = `${n} offline`;
                 document.getElementById('nav-lib-badge').textContent = n;
+                document.getElementById('side-lib-badge').textContent = n;
             }
 
             updateHeaderAndQuota() {
@@ -1113,6 +1200,8 @@
                 const p = this.profile;
                 document.getElementById('menu-user-name').textContent = `${p.nombre} ${p.apellido}`.trim();
                 document.getElementById('menu-user-email').textContent = p.email;
+                document.getElementById('side-user-name').textContent = `${p.nombre} ${p.apellido}`.trim();
+                document.getElementById('side-user-email').textContent = p.email;
             }
 
             // ---------- Canales ----------
@@ -1128,30 +1217,34 @@
                 return m ? '@' + m[1] : null;
             }
 
-            addChannel() {
+            addChannel(src = 'modal') {
                 if (this.verifyingChannel) return;
-                const handle = this.parseChannel(document.getElementById('ch-input').value);
+                const ids = src === 'rail'
+                    ? { inp: 'rail-ch-input', msg: 'rail-ch-msg', btn: 'rail-ch-add' }
+                    : { inp: 'ch-input', msg: 'ch-msg', btn: 'ch-add-btn' };
+                const handle = this.parseChannel(document.getElementById(ids.inp).value);
                 if (!handle) {
-                    return this.showSheetMsg('ch-msg', 'Esa URL no parece de un canal de Telegram. Probá con https://t.me/nombre_del_canal', false);
+                    return this.showSheetMsg(ids.msg, 'Esa URL no parece de un canal de Telegram. Probá con https://t.me/nombre_del_canal', false);
                 }
                 if (this.channels.some(c => c.toLowerCase() === handle.toLowerCase())) {
-                    return this.showSheetMsg('ch-msg', `${handle} ya está en tu lista.`, false);
+                    return this.showSheetMsg(ids.msg, `${handle} ya está en tu lista.`, false);
                 }
 
                 this.verifyingChannel = true;
-                document.getElementById('ch-msg').className = 'hidden';
-                const btn = document.getElementById('ch-add-btn');
+                document.getElementById(ids.msg).className = 'hidden';
+                const btn = document.getElementById(ids.btn);
+                const original = btn.innerHTML;
                 btn.disabled = true;
-                btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Verificando canal…</span>';
+                btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>' + (src === 'modal' ? ' <span>Verificando canal…</span>' : '');
 
                 setTimeout(() => {
                     this.channels.push(handle);
                     const added = this.generateChannelItems(handle);
                     this.verifyingChannel = false;
                     btn.disabled = false;
-                    btn.innerHTML = '<i class="fa-solid fa-plus"></i> <span>Agregar</span>';
-                    document.getElementById('ch-input').value = '';
-                    this.showSheetMsg('ch-msg', added ? `Canal ${handle} agregado: ${added} archivos nuevos en tu catálogo.` : `Canal ${handle} agregado.`, true);
+                    btn.innerHTML = original;
+                    document.getElementById(ids.inp).value = '';
+                    this.showSheetMsg(ids.msg, added ? `Canal ${handle} agregado: ${added} archivos nuevos en tu catálogo.` : `Canal ${handle} agregado.`, true);
                     this.renderChannelsList();
                     this.render();
                 }, 2500);
@@ -1250,6 +1343,124 @@
                 document.getElementById('pref-mine-count').textContent = `(${this.channels.length} ${this.channels.length === 1 ? 'canal' : 'canales'})`;
             }
 
+            syncNav() {
+                document.querySelectorAll('[data-nav]').forEach(b => {
+                    const on = b.dataset.nav === this.tab;
+                    b.classList.toggle('bg-white/10', on);
+                    b.classList.toggle('text-mint-400', on);
+                    b.classList.toggle('text-skybrand-100', !on);
+                });
+            }
+
+            closeTopModal() {
+                const open = id => !document.getElementById(id).classList.contains('hidden');
+                if (open('mobile-viewer-modal')) return this.closeViewerModal();
+                if (open('mobile-payment-modal')) return this.closePaymentModal();
+                if (open('mobile-plans-modal')) return this.closePlansModal();
+                ['mobile-profile-modal', 'mobile-channels-modal', 'mobile-prefs-modal'].forEach(id => open(id) && this.closeSheet(id));
+            }
+
+            selectItem(id) {
+                if (!window.matchMedia('(min-width: 1024px)').matches) return;
+                this.selectedId = id;
+                document.querySelectorAll('[data-card-id]').forEach(a => {
+                    const on = Number(a.dataset.cardId) === id;
+                    a.classList.toggle('ring-2', on);
+                    a.classList.toggle('ring-mint-500', on);
+                });
+                this.renderRail();
+            }
+
+            etaText(id) {
+                const m = this.dlMeta[id];
+                if (!m || m.congela || this.frozen[id]) return '∞';
+                return `~${Math.max(1, Math.ceil((m.total - (Date.now() - m.t0)) / 1000))} s`;
+            }
+
+            renderRail() {
+                const sum = document.getElementById('rail-summary');
+                if (!sum) return;
+                const H = (icon, t) => `<h3 class="text-xs font-black text-navy-900 flex items-center gap-1.5 mb-2.5"><i class="${icon} text-skybrand-600"></i> ${t}</h3>`;
+                const used = this.dailyDownloadsUsed, max = this.plan.maxDiario;
+                const activeIds = Object.keys(this.progressMap).map(Number);
+
+                // 1) Resumen
+                sum.innerHTML = H('fa-solid fa-chart-simple', 'Resumen de tu cuenta') + `
+                    <div class="text-xs font-extrabold text-navy-900">${this.plan.nombre}</div>
+                    <div class="text-[11px] text-slate-500">${this.plan.precio} • ${this.plan.vel}</div>
+                    <div class="mt-2.5 flex justify-between text-[11px] font-bold text-navy-900"><span>Cupo diario</span><span>${used}/${max}</span></div>
+                    <div class="w-full h-2 bg-skybrand-200 rounded-full overflow-hidden mt-1"><div class="h-full bg-mint-500" style="width:${Math.min(100, used / max * 100)}%"></div></div>
+                    <div class="grid grid-cols-2 gap-2 mt-2.5 text-center">
+                        <div class="rounded-xl bg-skybrand-50 border border-skybrand-200 py-1.5"><div class="text-sm font-black text-navy-900">${this.offlineIds.length}</div><div class="text-[10px] text-slate-500">offline</div></div>
+                        <div class="rounded-xl bg-skybrand-50 border border-skybrand-200 py-1.5"><div class="text-sm font-black text-navy-900">${activeIds.length}</div><div class="text-[10px] text-slate-500">en curso</div></div>
+                    </div>
+                    <button onclick="mobileApp.openPlansModal()" class="w-full mt-3 py-2 rounded-xl bg-mint-500 hover:bg-mint-600 text-navy-950 font-extrabold text-xs flex items-center justify-center gap-1.5"><i class="fa-solid fa-gauge-high"></i> Mejorar plan</button>`;
+
+                // 2) Detalle del archivo seleccionado
+                const it = ITEMS_MOBILE.find(i => i.id === this.selectedId);
+                const det = document.getElementById('rail-detail');
+                if (!it) {
+                    det.innerHTML = H('fa-solid fa-circle-info', 'Detalle del archivo') + '<p class="text-[11px] text-slate-500 leading-snug">Seleccioná una tarjeta del catálogo para ver acá toda su información.</p>';
+                } else {
+                    const FORM = { video: 'Video MP4', pdf: 'Documento PDF', photo: 'Imagen JPG', audio: 'Audio MP3' };
+                    const prog = this.progressMap[it.id];
+                    const estado = this.offlineIds.includes(it.id) ? 'Guardado offline'
+                        : (prog !== undefined ? (this.frozen[it.id] ? 'Verificando… 99 %' : `Descargando (${Math.floor(prog)} %)`) : 'Sin descargar');
+                    const row = (k, v) => `<div class="flex justify-between gap-3 text-[11px] py-1 border-b border-skybrand-100 last:border-0"><span class="text-slate-500">${k}</span><span class="font-bold text-navy-900 text-right break-all">${v}</span></div>`;
+                    const action = this.offlineIds.includes(it.id)
+                        ? '<div class="flex-1 py-2 rounded-xl bg-mint-100 text-mint-800 text-xs font-extrabold text-center"><i class="fa-solid fa-circle-check mr-1"></i>Guardado</div>'
+                        : (prog !== undefined
+                            ? '<div class="flex-1 py-2 rounded-xl bg-skybrand-100 text-navy-900 text-xs font-bold text-center">En descarga…</div>'
+                            : `<button onclick="mobileApp.startDownload(${it.id})" class="flex-1 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-mint-400 text-xs font-bold"><i class="fa-solid fa-cloud-arrow-down mr-1"></i>Descargar</button>`);
+                    det.innerHTML = H('fa-solid fa-circle-info', 'Detalle del archivo') + `
+                        <div class="aspect-video rounded-xl overflow-hidden bg-navy-950 mb-2.5">${this.thumbHtml(it)}</div>
+                        <div class="text-xs font-extrabold text-navy-900 leading-snug">${it.titulo}</div>
+                        <p class="text-[11px] text-slate-500 leading-snug mt-1">${it.desc}</p>
+                        <div class="flex flex-wrap gap-1 mt-2">${(it.tags || []).map(t => `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-skybrand-100 text-skybrand-700">#${TAGS[t]}</span>`).join('')}</div>
+                        <div class="mt-2.5">
+                            ${row('Formato', it.ext ? `${it.ext} (comprimido/instalador)` : FORM[it.tipo])}
+                            ${it.archivo ? row('Archivo', it.archivo) : ''}
+                            ${row('Tamaño', it.tamanio)}
+                            ${row('Canal', it.canal)}
+                            ${row('Publicado', it.fecha)}
+                            ${row('Estado', estado)}
+                        </div>
+                        <p class="text-[10px] font-black text-navy-900 uppercase tracking-wider mt-3 mb-1">Tiempo estimado de descarga</p>
+                        ${PLANES_MOBILE.map(p => `<div class="flex justify-between gap-2 text-[11px] py-1 px-2 rounded-lg ${p.id === this.plan.id ? 'bg-mint-100/70 font-bold' : ''}"><span class="truncate text-navy-900">${p.nombre}</span><span class="flex-shrink-0 text-slate-600">${p.congela ? '∞ (se congela en 99 %)' : '~' + (p.ms / 1000) + ' s'}</span></div>`).join('')}
+                        <div class="flex gap-2 mt-3">
+                            <button onclick="mobileApp.openViewer(${it.id})" class="flex-1 py-2 rounded-xl bg-skybrand-50 hover:bg-skybrand-100 text-navy-900 text-xs font-bold border border-skybrand-200"><i class="fa-solid fa-eye mr-1"></i>Abrir</button>
+                            ${action}
+                        </div>`;
+                }
+
+                // 3) Descargas en curso
+                const dl = document.getElementById('rail-downloads');
+                dl.innerHTML = H('fa-solid fa-download', 'Descargas en curso') + (activeIds.length ? activeIds.map(id => {
+                    const item = ITEMS_MOBILE.find(i => i.id === id);
+                    const p = this.progressMap[id];
+                    return `
+                        <div class="p-2.5 rounded-xl border border-skybrand-200 bg-skybrand-50/60 space-y-1.5 mb-2 last:mb-0">
+                            <div class="text-[11px] font-extrabold text-navy-900 truncate">${item ? item.titulo : id}</div>
+                            <div class="flex justify-between text-[10px] font-bold text-slate-500"><span>${this.frozen[id] ? 'Verificando… casi listo' : 'Descargando'}</span><span data-rail-pct="${id}">${Math.floor(p)}%</span></div>
+                            <div class="w-full h-1.5 bg-skybrand-200 rounded-full overflow-hidden"><div data-rail-bar="${id}" class="h-full bg-mint-500" style="width:${p}%"></div></div>
+                            <div class="text-[10px] text-slate-500">Tiempo estimado: <span data-rail-eta="${id}" class="font-bold text-navy-900">${this.etaText(id)}</span></div>
+                        </div>`;
+                }).join('') : '<p class="text-[11px] text-slate-500">No hay descargas en curso.</p>');
+
+                // 4) Mis canales
+                document.getElementById('rail-ch-count').textContent = this.channels.length;
+                const shown = this.channels.slice(0, 6);
+                document.getElementById('rail-ch-list').innerHTML = shown.map(c => {
+                    const n = ITEMS_MOBILE.filter(i => i.canal.toLowerCase() === c.toLowerCase()).length;
+                    return `<div class="flex items-center gap-2 p-2 rounded-xl border border-skybrand-200 bg-skybrand-50/50">
+                        <i class="fa-brands fa-telegram text-skybrand-600 text-sm"></i>
+                        <div class="flex-1 min-w-0"><div class="text-[11px] font-extrabold text-navy-900 truncate">${c}</div><div class="text-[10px] text-slate-500">${n} ${n === 1 ? 'archivo' : 'archivos'}</div></div>
+                        <button onclick="mobileApp.removeChannel('${c}')" title="Quitar canal" class="w-7 h-7 rounded-lg bg-white text-rose-500 border border-skybrand-200 text-[11px]"><i class="fa-solid fa-trash-can"></i></button>
+                    </div>`;
+                }).join('') + (this.channels.length > 6 ? `<button onclick="mobileApp.openChannelsModal()" class="w-full text-[11px] font-bold text-skybrand-700 underline pt-1">Ver los ${this.channels.length - 6} canales restantes</button>` : '')
+                    + (this.channels.length ? '' : '<p class="text-[11px] text-slate-500">Todavía no agregaste canales.</p>');
+            }
+
             thumbHtml(item) {
                 if (item.img) {
                     return `<img src="${item.img}" alt="${item.titulo}" class="w-full h-full object-cover">`;
@@ -1263,6 +1474,7 @@
             }
 
             render() {
+                this.renderRail();
                 const area = document.getElementById('mobile-main-area');
 
                 if (this.screenState === 'loading') {
@@ -1394,7 +1606,7 @@
                     }
 
                     return `
-                        <article class="bg-white rounded-2xl border border-skybrand-200 overflow-hidden shadow-sm">
+                        <article data-card-id="${item.id}" onclick="mobileApp.selectItem(${item.id})" class="bg-white rounded-2xl border border-skybrand-200 overflow-hidden shadow-sm ${this.selectedId === item.id ? 'ring-2 ring-mint-500' : ''}">
                             <div onclick="mobileApp.openViewer(${item.id})" class="aspect-video bg-navy-950 relative border-b border-skybrand-100 cursor-pointer">
                                 ${this.thumbHtml(item)}
                                 <span class="absolute top-2 left-2 bg-navy-900/90 text-skybrand-200 text-[10px] font-extrabold px-2 py-0.5 rounded-md uppercase">
@@ -1428,6 +1640,7 @@
         }
 
         const mobileApp = new MobileApp();
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') mobileApp.closeTopModal(); });
     </script>
 </body>
 </html>
