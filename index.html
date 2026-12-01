@@ -114,7 +114,7 @@
 
         <div>
             <!-- HEADER MOBILE -->
-            <header class="bg-navy-900 text-white sticky top-0 z-30 shadow-md lg:grid lg:grid-cols-2 lg:items-center">
+            <header class="bg-navy-900 text-white sticky top-0 z-30 shadow-md lg:grid lg:grid-cols-2 lg:items-stretch">
                 <div class="px-3.5 py-2.5 flex items-center justify-between gap-2 lg:col-span-2 lg:px-5">
                     <div class="flex items-center gap-2 min-w-0">
                         <button onclick="mobileApp.openMenuDrawer()" title="Menú de usuario" class="lg:hidden w-8 h-8 rounded-xl bg-navy-800 hover:bg-navy-700 text-skybrand-200 flex items-center justify-center flex-shrink-0 transition">
@@ -128,14 +128,22 @@
                                 <span class="text-sm font-black tracking-tight">TeleVault</span>
                                 <span class="text-[9px] px-1.5 py-0.5 rounded bg-mint-500/20 text-mint-400 font-bold border border-mint-400/30">MOBILE</span>
                             </div>
-                            <p id="mobile-plan-pill" class="text-[10px] text-amber-300 font-semibold truncate">
+                            <p id="mobile-plan-pill" class="lg:hidden text-[10px] text-amber-300 font-semibold truncate">
                                 Indigente Digital • 35 KB/s • 0/2 hoy
                             </p>
+                            <div class="hidden lg:block">
+                                <div id="desk-plan-name" class="text-sm font-black text-amber-300 leading-tight truncate">Indigente Digital (WiFi de Plaza)</div>
+                                <div class="flex items-center gap-1.5 mt-1">
+                                    <span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/10 text-skybrand-100 border border-white/10"><i class="fa-solid fa-bolt text-mint-400 text-[9px]"></i><span id="desk-plan-vel">35 KB/s</span></span>
+                                    <span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/10 text-skybrand-100 border border-white/10"><i class="fa-solid fa-download text-skybrand-400 text-[9px]"></i><span id="desk-plan-quota">0/2 hoy</span></span>
+                                    <span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/10 text-skybrand-100 border border-white/10"><i class="fa-solid fa-bookmark text-mint-400 text-[9px]"></i><span id="desk-plan-offline">0 offline</span></span>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
-                    <button onclick="mobileApp.openPlansModal()" class="bg-mint-500 hover:bg-mint-600 text-navy-950 font-extrabold text-[11px] px-2.5 py-1.5 rounded-xl flex items-center gap-1 flex-shrink-0 active:scale-95 transition">
-                        <i class="fa-solid fa-gauge-high"></i> Planes
+                    <button onclick="mobileApp.openPlansModal()" class="bg-mint-500 hover:bg-mint-600 text-navy-950 font-extrabold text-[11px] px-2.5 py-1.5 rounded-3xl flex items-center gap-1 lg:gap-2 lg:text-xs lg:px-4 lg:py-2.5 flex-shrink-0 active:scale-95 transition">
+                        <i class="fa-solid fa-gauge-high"></i> <span class="lg:hidden">Planes</span><span class="hidden lg:inline">Ver todos los planes</span>
                     </button>
                 </div>
 
@@ -162,8 +170,8 @@
                 </div>
 
                 <!-- BUSCADOR COMPACTO DE CONTENIDO EN TELEGRAM -->
-                <div class="bg-navy-950 border-t border-navy-800/80 px-3 lg:px-5 py-2">
-                    <div class="relative flex items-center">
+                <div class="bg-navy-950 border-t border-navy-800/80 px-3 lg:px-5 py-2 lg:py-1.5 lg:flex lg:items-center">
+                    <div class="relative flex items-center lg:w-full">
                         <i class="fa-solid fa-magnifying-glass text-skybrand-400 text-[11px] absolute left-3 pointer-events-none"></i>
                         <input
                             type="text"
@@ -255,18 +263,6 @@
                     <section id="rail-summary" class="bg-white rounded-2xl border border-skybrand-200 p-3.5"></section>
                     <section id="rail-detail" class="bg-white rounded-2xl border border-skybrand-200 p-3.5"></section>
                     <section id="rail-downloads" class="bg-white rounded-2xl border border-skybrand-200 p-3.5"></section>
-                    <section class="bg-white rounded-2xl border border-skybrand-200 p-3.5">
-                        <div class="flex items-center justify-between">
-                            <h3 class="text-xs font-black text-navy-900 flex items-center gap-1.5"><i class="fa-brands fa-telegram text-skybrand-600"></i> Mis canales</h3>
-                            <span id="rail-ch-count" class="text-[10px] font-extrabold bg-skybrand-100 text-skybrand-700 px-2 py-0.5 rounded-full">0</span>
-                        </div>
-                        <div class="flex gap-1.5 mt-2.5">
-                            <input id="rail-ch-input" class="fld flex-1 min-w-0" type="text" placeholder="https://t.me/canal" onkeydown="if (event.key === 'Enter') mobileApp.addChannel('rail')">
-                            <button id="rail-ch-add" title="Agregar canal" onclick="mobileApp.addChannel('rail')" class="px-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-mint-400 text-xs flex-shrink-0"><i class="fa-solid fa-plus"></i></button>
-                        </div>
-                        <p id="rail-ch-msg" class="hidden mt-2 text-[11px] font-semibold rounded-xl p-2.5"></p>
-                        <div id="rail-ch-list" class="mt-2.5 space-y-1.5"></div>
-                    </section>
                 </div>
             </aside>
             </div>
@@ -1135,12 +1131,16 @@
                 const n = this.offlineIds.length;
                 document.getElementById('offline-counter').textContent = `${n} offline`;
                 document.getElementById('nav-lib-badge').textContent = n;
+                document.getElementById('desk-plan-offline').textContent = `${n} offline`;
                 document.getElementById('side-lib-badge').textContent = n;
             }
 
             updateHeaderAndQuota() {
                 document.getElementById('mobile-plan-pill').textContent =
                     `${this.plan.nombre} • ${this.plan.vel} • ${this.dailyDownloadsUsed}/${this.plan.maxDiario} hoy`;
+                document.getElementById('desk-plan-name').textContent = this.plan.nombre;
+                document.getElementById('desk-plan-vel').textContent = this.plan.vel;
+                document.getElementById('desk-plan-quota').textContent = `${this.dailyDownloadsUsed}/${this.plan.maxDiario} hoy`;
                 document.getElementById('daily-quota-text').textContent =
                     `Cupo offline hoy: ${this.dailyDownloadsUsed} de ${this.plan.maxDiario} descargas usadas`;
             }
@@ -1217,11 +1217,9 @@
                 return m ? '@' + m[1] : null;
             }
 
-            addChannel(src = 'modal') {
+            addChannel() {
                 if (this.verifyingChannel) return;
-                const ids = src === 'rail'
-                    ? { inp: 'rail-ch-input', msg: 'rail-ch-msg', btn: 'rail-ch-add' }
-                    : { inp: 'ch-input', msg: 'ch-msg', btn: 'ch-add-btn' };
+                const ids = { inp: 'ch-input', msg: 'ch-msg', btn: 'ch-add-btn' };
                 const handle = this.parseChannel(document.getElementById(ids.inp).value);
                 if (!handle) {
                     return this.showSheetMsg(ids.msg, 'Esa URL no parece de un canal de Telegram. Probá con https://t.me/nombre_del_canal', false);
@@ -1235,7 +1233,7 @@
                 const btn = document.getElementById(ids.btn);
                 const original = btn.innerHTML;
                 btn.disabled = true;
-                btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>' + (src === 'modal' ? ' <span>Verificando canal…</span>' : '');
+                btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>' + ' <span>Verificando canal…</span>';
 
                 setTimeout(() => {
                     this.channels.push(handle);
@@ -1446,19 +1444,6 @@
                             <div class="text-[10px] text-slate-500">Tiempo estimado: <span data-rail-eta="${id}" class="font-bold text-navy-900">${this.etaText(id)}</span></div>
                         </div>`;
                 }).join('') : '<p class="text-[11px] text-slate-500">No hay descargas en curso.</p>');
-
-                // 4) Mis canales
-                document.getElementById('rail-ch-count').textContent = this.channels.length;
-                const shown = this.channels.slice(0, 6);
-                document.getElementById('rail-ch-list').innerHTML = shown.map(c => {
-                    const n = ITEMS_MOBILE.filter(i => i.canal.toLowerCase() === c.toLowerCase()).length;
-                    return `<div class="flex items-center gap-2 p-2 rounded-xl border border-skybrand-200 bg-skybrand-50/50">
-                        <i class="fa-brands fa-telegram text-skybrand-600 text-sm"></i>
-                        <div class="flex-1 min-w-0"><div class="text-[11px] font-extrabold text-navy-900 truncate">${c}</div><div class="text-[10px] text-slate-500">${n} ${n === 1 ? 'archivo' : 'archivos'}</div></div>
-                        <button onclick="mobileApp.removeChannel('${c}')" title="Quitar canal" class="w-7 h-7 rounded-lg bg-white text-rose-500 border border-skybrand-200 text-[11px]"><i class="fa-solid fa-trash-can"></i></button>
-                    </div>`;
-                }).join('') + (this.channels.length > 6 ? `<button onclick="mobileApp.openChannelsModal()" class="w-full text-[11px] font-bold text-skybrand-700 underline pt-1">Ver los ${this.channels.length - 6} canales restantes</button>` : '')
-                    + (this.channels.length ? '' : '<p class="text-[11px] text-slate-500">Todavía no agregaste canales.</p>');
             }
 
             thumbHtml(item) {
